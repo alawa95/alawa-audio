@@ -1,0 +1,13 @@
+node_modules/
+installer/
+dist/
+web-build/
+# fichiers générés par les scripts de construction
+src/index.html
+src/vendor/rubberband/rb-bundle.js
+# ne jamais publier
+*.keystore
+*.jks
+.env
+.vercel/
+*SAUVEGARDE*

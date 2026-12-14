@@ -1,0 +1,58 @@
+{
+  "name": "alawa-audio",
+  "productName": "Alawa Audio",
+  "version": "1.1.0",
+  "description": "Lecteur audio avec transposition, accord fin, ralentissement sans changer la hauteur (Rubber Band), playlist, diapason chromatique et métronome",
+  "license": "GPL-2.0-or-later",
+  "main": "main.js",
+  "scripts": {
+    "engine": "node build-rb.js",
+    "page": "node build-index.js",
+    "start": "npm run engine && npm run page && electron .",
+    "release": "node build-rb.js && node build-index.js && electron-builder --win nsis --x64",
+    "web": "node build-rb.js && node build-web.js",
+    "test:moteur": "node rb-src/test-rb.js",
+    "test:appli": "electron rb-src/test-electron.js"
+  },
+  "devDependencies": {
+    "electron": "^45.1.0",
+    "electron-builder": "^26.18.0"
+  },
+  "author": "Alawasoft",
+  "build": {
+    "appId": "com.alawa.audio",
+    "productName": "Alawa Audio",
+    "directories": {
+      "output": "installer",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Alawa Audio",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "language": "1036",
+      "artifactName": "Alawa Audio Setup ${version}.${ext}"
+    }
+  }
+}
