@@ -87,6 +87,10 @@ h1 { flex-wrap: wrap; }
 /* guide dialog */
 dialog.guide { width: min(860px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid var(--line-hi); border-radius: 14px; background: var(--panel); color: var(--ink); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7); overflow: hidden; }
 dialog.guide[open] { display: flex; flex-direction: column; }
+dialog.toolong { width: min(520px, calc(100vw - 32px)); }
+.toolong .guide-body { padding: 14px 28px 8px; }
+.toolong .tl-name { color: var(--muted); font-size: 12.5px; margin: 0 0 12px; overflow-wrap: anywhere; }
+.tl-foot { padding: 8px 28px 22px; text-align: right; }
 dialog.guide::backdrop { background: rgba(5, 6, 7, 0.74); backdrop-filter: blur(2px); }
 .guide-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 18px 14px 24px; border-bottom: 1px solid var(--line); background: var(--bg-2); }
 .guide-title { font-family: var(--font-display); font-size: 26px; line-height: 1; margin-right: auto; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
@@ -578,7 +582,7 @@ li.cur .pl-n { color: var(--accent); }
 <ul><li>lire des fichiers audio (mp3, wav, m4a, ogg, flac) et MIDI (mid, midi), réunis dans une playlist ;</li><li>transposer en demi-tons et affiner en cents ;</li><li>caler la musique sur le La de votre instrument (440, 442, 415 Hz…) ;</li><li>accorder votre instrument avec le micro et enregistrer votre jeu ;</li><li>exporter le morceau réglé en WAV (dans l'appli installée) ;</li><li>diapason chromatique et métronome intégrés.</li></ul>
 <p>Vos fichiers restent sur votre ordinateur : rien n'est envoyé sur internet.</p>
 <h3>2. Démarrer</h3>
-<ol><li>Cliquez sur <strong>Ajouter des fichiers audio</strong>, ou glissez-déposez vos fichiers n'importe où dans la fenêtre. Vous pouvez en choisir plusieurs : ils rejoignent la playlist.</li><li>Pour essayer sans fichier, cliquez sur <strong>Essayer avec un son d'exemple</strong>.</li><li>Cliquez sur un morceau de la playlist pour le charger. Le morceau en cours est surligné.</li><li><strong>Fermer le morceau</strong> décharge le morceau en cours.</li></ol>
+<ol><li>Cliquez sur <strong>Ajouter des fichiers audio</strong>, ou glissez-déposez vos fichiers n'importe où dans la fenêtre. Vous pouvez en choisir plusieurs : ils rejoignent la playlist. Chaque morceau peut durer <strong>1 heure au maximum</strong> ; un fichier plus long est refusé avec un message, coupez-le alors en morceaux plus courts.</li><li>Pour essayer sans fichier, cliquez sur <strong>Essayer avec un son d'exemple</strong>.</li><li>Cliquez sur un morceau de la playlist pour le charger. Le morceau en cours est surligné.</li><li><strong>Fermer le morceau</strong> décharge le morceau en cours.</li></ol>
 <p>Boutons de la playlist : <strong>Ajouter</strong> ajoute des fichiers, <strong>Répéter la liste</strong> relit la liste en boucle, <strong>Vider</strong> la vide. Le × à droite d'un morceau retire ce seul morceau.</p>
 <p>Les morceaux s'enchaînent, et chacun garde sa propre hauteur (demi-tons et cents) : réglée une fois, elle est retrouvée quand vous rouvrez le morceau. Dans l'appli installée, la playlist est aussi rechargée au lancement. Sur téléphone et dans le navigateur, les morceaux ajoutés sont gardés dans la mémoire de l'appareil (avec leur ordre et leur hauteur) et retrouvés à la réouverture, sans redemander les fichiers ; un morceau trop gros (plus de 150 Mo) ou une mémoire pleine est signalé sous la liste, et le reste de la playlist est conservé.</p>
 <h3>3. Lecture et forme d'onde</h3>
@@ -616,7 +620,7 @@ li.cur .pl-n { color: var(--accent); }
 <h4>Raccourcis clavier</h4>
 <table><thead><tr><th>Touche</th><th>Action</th></tr></thead><tbody><tr><td>Espace</td><td>Lecture / pause</td></tr><tr><td>← et →</td><td>Reculer / avancer de 5 s</td></tr><tr><td>↑ et ↓</td><td>Transposer d'un demi-ton</td></tr><tr><td>Maj + ↑ ou ↓</td><td>Accord fin (1 cent)</td></tr><tr><td>+ − 0</td><td>Zoom de la forme d'onde</td></tr><tr><td>Ctrl + molette</td><td>Zoom sur la forme d'onde</td></tr><tr><td>Maj + molette</td><td>Faire défiler la forme d'onde</td></tr><tr><td>M</td><td>Démarrer / arrêter le métronome</td></tr><tr><td>A S D F G H J K L ;, W E T Y U O P</td><td>Touches blanches et noires du diapason</td></tr><tr><td>Z et X</td><td>Octave du diapason − / +</td></tr><tr><td>Ctrl + + , Ctrl + − , Ctrl + 0</td><td>Agrandir, réduire, remettre à 100 % l'affichage</td></tr></tbody></table>
 <h4>Dépannage</h4>
-<ul><li><strong>Espace ou les flèches ne répondent pas</strong> : un bouton a le focus (après un clic dessus). Cliquez dans une zone vide de la page, puis réessayez.</li><li><strong>Pas de son</strong> : vérifiez le curseur <strong>Volume</strong>, le volume de Windows et que le morceau est bien en lecture.</li><li><strong>L'accordeur ne réagit pas</strong> : mettez la musique en pause et jouez une corde à vide ; vérifiez que le micro est autorisé pour les applis dans les paramètres de confidentialité de Windows.</li><li><strong>Le son de la musique transposée paraît métallique ou flou</strong> : vérifiez que <strong>Qualité du son</strong> est sur « Haute (recommandée) ».</li><li><strong>Un fichier ne se charge pas</strong> : formats pris en charge : mp3, wav, m4a, ogg, flac, mid et midi.</li><li><strong>Un réglage reste bloqué</strong> : <strong>Remettre à zéro</strong> (hauteur) ou le pourcentage de l'affichage (taille) ramènent aux valeurs d'origine.</li></ul>
+<ul><li><strong>Espace ou les flèches ne répondent pas</strong> : un bouton a le focus (après un clic dessus). Cliquez dans une zone vide de la page, puis réessayez.</li><li><strong>Pas de son</strong> : vérifiez le curseur <strong>Volume</strong>, le volume de Windows et que le morceau est bien en lecture.</li><li><strong>L'accordeur ne réagit pas</strong> : mettez la musique en pause et jouez une corde à vide ; vérifiez que le micro est autorisé pour les applis dans les paramètres de confidentialité de Windows.</li><li><strong>Le son de la musique transposée paraît métallique ou flou</strong> : vérifiez que <strong>Qualité du son</strong> est sur « Haute (recommandée) ».</li><li><strong>Un fichier ne se charge pas</strong> : formats pris en charge : mp3, wav, m4a, ogg, flac, mid et midi. Un morceau audio peut durer <strong>1 heure au maximum</strong> : coupez les longues compilations en morceaux plus courts.</li><li><strong>Un réglage reste bloqué</strong> : <strong>Remettre à zéro</strong> (hauteur) ou le pourcentage de l'affichage (taille) ramènent aux valeurs d'origine.</li></ul>
 <p class="guide-foot">Alawa Audio by Alawasoft. Vos fichiers restent sur votre ordinateur.</p>
   </div>
   <div class="guide-body" id="guideBodyEn" lang="en" tabindex="0" hidden>
@@ -627,7 +631,7 @@ li.cur .pl-n { color: var(--accent); }
 <ul><li>play audio files (mp3, wav, m4a, ogg, flac) and MIDI files (mid, midi), gathered in a playlist;</li><li>transpose in semitones and fine-tune in cents;</li><li>match the music to your instrument's A (440, 442, 415 Hz…);</li><li>tune your instrument with the microphone and record your playing;</li><li>export the adjusted track as WAV (in the installed app);</li><li>built-in chromatic tuning fork and metronome.</li></ul>
 <p>Your files stay on your computer: nothing is sent over the internet.</p>
 <h3>2. Getting started</h3>
-<ol><li>Click <strong>Ajouter des fichiers audio</strong> (add audio files), or drag and drop your files anywhere in the window. You can pick several: they join the playlist.</li><li>To try the app without a file, click <strong>Essayer avec un son d'exemple</strong> (try with an example sound).</li><li>Click a track in the playlist to load it. The current track is highlighted.</li><li><strong>Fermer le morceau</strong> (close the track) unloads the current track.</li></ol>
+<ol><li>Click <strong>Ajouter des fichiers audio</strong> (add audio files), or drag and drop your files anywhere in the window. You can pick several: they join the playlist. Each track can last <strong>1 hour at most</strong>; a longer file is refused with a message, so cut it into shorter tracks.</li><li>To try the app without a file, click <strong>Essayer avec un son d'exemple</strong> (try with an example sound).</li><li>Click a track in the playlist to load it. The current track is highlighted.</li><li><strong>Fermer le morceau</strong> (close the track) unloads the current track.</li></ol>
 <p>Playlist buttons: <strong>Ajouter</strong> adds files, <strong>Répéter la liste</strong> repeats the whole list, <strong>Vider</strong> empties it. The × on the right of a track removes that track only.</p>
 <p>Tracks play one after the other, and each keeps its own pitch setting (semitones and cents): set it once and it is restored when you reopen the track. In the installed app the playlist is also reloaded at launch. On a phone or in a browser, the tracks you add are kept in the device's storage (with their order and pitch) and found again when you reopen the app, without asking for the files again; a track that is too big (over 150 MB) or a full storage is reported under the list, and the rest of the playlist is kept.</p>
 <h3>3. Playback and waveform</h3>
@@ -665,9 +669,17 @@ li.cur .pl-n { color: var(--accent); }
 <h4>Keyboard shortcuts</h4>
 <table><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody><tr><td>Space</td><td>Play / pause</td></tr><tr><td>← and →</td><td>Step back / forward 5 s</td></tr><tr><td>↑ and ↓</td><td>Transpose by one semitone</td></tr><tr><td>Shift + ↑ or ↓</td><td>Fine tuning (1 cent)</td></tr><tr><td>+ − 0</td><td>Waveform zoom</td></tr><tr><td>Ctrl + mouse wheel</td><td>Zoom the waveform</td></tr><tr><td>Shift + mouse wheel</td><td>Scroll the waveform</td></tr><tr><td>M</td><td>Start / stop the metronome</td></tr><tr><td>A S D F G H J K L ;, W E T Y U O P</td><td>White and black keys of the tuning fork</td></tr><tr><td>Z and X</td><td>Tuning fork octave − / +</td></tr><tr><td>Ctrl + + , Ctrl + − , Ctrl + 0</td><td>Enlarge, shrink, reset the display to 100%</td></tr></tbody></table>
 <h4>Troubleshooting</h4>
-<ul><li><strong>Space or the arrow keys do nothing</strong>: a button has focus (after you clicked it). Click an empty area of the page, then try again.</li><li><strong>No sound</strong>: check the <strong>Volume</strong> slider, the Windows volume, and that the track is actually playing.</li><li><strong>The tuner does not react</strong>: pause the music and play an open string; check that the microphone is allowed for apps in the Windows privacy settings.</li><li><strong>Transposed music sounds metallic or blurry</strong>: check that <strong>Qualité du son</strong> is set to « Haute (recommandée) » (High).</li><li><strong>A file does not load</strong>: supported formats are mp3, wav, m4a, ogg, flac, mid and midi.</li><li><strong>A setting feels stuck</strong>: <strong>Remettre à zéro</strong> (pitch) or the display percentage (size) bring back the original values.</li></ul>
+<ul><li><strong>Space or the arrow keys do nothing</strong>: a button has focus (after you clicked it). Click an empty area of the page, then try again.</li><li><strong>No sound</strong>: check the <strong>Volume</strong> slider, the Windows volume, and that the track is actually playing.</li><li><strong>The tuner does not react</strong>: pause the music and play an open string; check that the microphone is allowed for apps in the Windows privacy settings.</li><li><strong>Transposed music sounds metallic or blurry</strong>: check that <strong>Qualité du son</strong> is set to « Haute (recommandée) » (High).</li><li><strong>A file does not load</strong>: supported formats are mp3, wav, m4a, ogg, flac, mid and midi. An audio track can last <strong>1 hour at most</strong>: cut long compilations into shorter tracks.</li><li><strong>A setting feels stuck</strong>: <strong>Remettre à zéro</strong> (pitch) or the display percentage (size) bring back the original values.</li></ul>
 <p class="guide-foot">Alawa Audio by Alawasoft. Your files stay on your computer.</p>
   </div>
+</dialog>
+<dialog class="guide toolong" id="tooLong" aria-labelledby="tlTitle" aria-describedby="tlBody">
+  <div class="guide-head"><div class="guide-title" id="tlTitle"></div></div>
+  <div class="guide-body" id="tlBody">
+    <p class="tl-name" id="tlName"></p>
+    <p id="tlL1"></p><p id="tlL2"></p><p id="tlL3"></p>
+  </div>
+  <div class="tl-foot"><button type="button" class="primary" id="tlOk"></button></div>
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
@@ -943,10 +955,88 @@ li.cur .pl-n { color: var(--accent); }
     renderList();
   }
 
+  /* ---------- limite de durée : 1 heure par morceau ----------
+     Un morceau audio est décodé en entier en mémoire (environ 46 Mo par minute, et le moteur de hauteur en garde
+     une copie). Au-delà d'1 heure, le chargement échoue. On lit donc d'abord la durée dans l'en-tête du fichier
+     (sans le décoder) : 60:00 ou moins = accepté, plus de 60:00 = refusé avec un message. */
+  var MAX_SEC = 3600;
+  function tropLong(d) { return !!d && Math.floor(d) > MAX_SEC; }   /* même arrondi que l'affichage mm:ss */
+  function dureeLongue(t) {
+    var s = Math.floor(t), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return s < 3660 ? Math.floor(s / 60) + ' min ' + p(s % 60) + ' s'
+                    : Math.floor(s / 3600) + ' h ' + p(Math.floor(s % 3600 / 60));
+  }
+  function fileUrl(p) {
+    return 'file:///' + String(p).replace(/\\/g, '/').split('/').map(function (s, k) {
+      return k === 0 && /^[A-Za-z]:$/.test(s) ? s : encodeURIComponent(s);
+    }).join('/');
+  }
+  async function probeDuration(it) {
+    var url = null, own = false;
+    try {
+      if (it.file) { url = URL.createObjectURL(it.file); own = true; }
+      else if (WEB) {
+        var f = await idbTx('readonly', function (s) { return s.get(it.id); });
+        if (f) { url = URL.createObjectURL(f); own = true; }
+      } else if (it.path) url = fileUrl(it.path);
+      if (!url) return null;
+      return await new Promise(function (res) {
+        var a = new Audio(), done = false, tm = null;
+        function end(v) {
+          if (done) return; done = true; clearTimeout(tm);
+          a.onloadedmetadata = a.onerror = null; a.removeAttribute('src'); try { a.load(); } catch (e) {}
+          res(v);
+        }
+        tm = setTimeout(function () { end(null); }, 8000);
+        a.preload = 'metadata';
+        a.onloadedmetadata = function () { end(isFinite(a.duration) && a.duration > 0 ? a.duration : null); };
+        a.onerror = function () { end(null); };
+        a.src = url;
+      });
+    } catch (e) { return null; }
+    finally { if (own && url) URL.revokeObjectURL(url); }
+  }
+  /* message « Fichier trop long » : même boîte pour tous les chemins d'entrée, FR ou EN selon la langue du mode d'emploi */
+  var TL = {
+    fr: { title: '⚠️ Fichier trop long', ok: 'Compris', l1: 'Alawa Audio accepte les morceaux de 1 heure maximum.',
+          l2: function (d) { return 'Ce fichier dure <strong>' + d + '</strong>, il n\'a donc pas été ajouté.'; },
+          l3: 'Coupez-le en morceaux de moins de 1 heure, puis ajoutez-les à la playlist.' },
+    en: { title: '⚠️ File too long', ok: 'OK', l1: 'Alawa Audio accepts tracks of 1 hour maximum.',
+          l2: function (d) { return 'This file is <strong>' + d + '</strong> long, so it was not added.'; },
+          l3: 'Cut it into pieces shorter than 1 hour, then add them to the playlist.' }
+  };
+  var tlQueue = [];
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function showTooLong(name, dur) {
+    tlQueue.push({ name: name, dur: dur });
+    if (!$('tooLong').open) nextTooLong();
+  }
+  function nextTooLong() {
+    var q = tlQueue.shift(), dlg = $('tooLong');
+    if (!q) return;
+    var lang = 'fr'; try { if (localStorage.getItem('alawa.guideLang') === 'en') lang = 'en'; } catch (e) {}
+    var T = TL[lang];
+    dlg.setAttribute('lang', lang);
+    $('tlTitle').textContent = T.title;
+    $('tlName').textContent = q.name;
+    $('tlL1').textContent = T.l1; $('tlL2').innerHTML = T.l2(esc(dureeLongue(q.dur))); $('tlL3').textContent = T.l3;
+    $('tlOk').textContent = T.ok;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+  $('tlOk').addEventListener('click', function () { var d = $('tooLong'); if (d.close) d.close(); else { d.removeAttribute('open'); nextTooLong(); } });
+  $('tooLong').addEventListener('close', nextTooLong);
+  $('tooLong').addEventListener('keydown', function (e) { if (!e.ctrlKey && !e.metaKey && e.key !== 'Escape') e.stopPropagation(); });
+
   async function playIndex(i, autoplay) {
     var it = list[i];
     if (!it) return;
-    var my = ++token;
+    /* durée vérifiée AVANT tout : un refus ne touche ni au morceau en cours, ni à la playlist, ni au décodage */
+    if (!it.midi) {
+      var dur = await probeDuration(it);
+      if (list[i] !== it) return;                    /* retiré de la liste pendant la vérification */
+      if (tropLong(dur)) { showTooLong(it.name, dur); return; }
+    }
+    var my = ++token, prevCur = cur;
     Tone.start();
     if (hasTrack() && playing) pause();
     cur = i; renderList();
@@ -964,6 +1054,11 @@ li.cur .pl-n { color: var(--accent); }
       } else {
         var audio = await Tone.getContext().rawContext.decodeAudioData(data);
         if (my !== token) return;
+        if (tropLong(audio.duration)) {              /* filet de sécurité si l'en-tête ne donnait pas la durée */
+          cur = prevCur; renderList(); showTooLong(it.name, audio.duration);
+          setStatus('« ' + it.name + ' » dépasse 1 heure : il n\'a pas été chargé.', true);
+          return;
+        }
         els.semi.value = it.semi; els.fine.value = it.fine; updatePitch();
         useBuffer(audio, it.name);
         applyLoops(sl);
@@ -972,13 +1067,14 @@ li.cur .pl-n { color: var(--accent); }
       if (autoplay) play();
     } catch (e) {
       if (my !== token) return;
+      console.error('Chargement impossible :', it.name, e);
       setStatus("« " + it.name + " » n'a pas pu être lu. Essayez un mp3, wav, m4a, ogg ou flac.", true);
     }
   }
 
-  function addFiles(files) {
+  async function addFiles(files) {
     var memo = lsGet().memo || {};
-    var added = files.filter(function (f) { return (f.type && f.type.indexOf('audio') === 0) || AUDIO_RE.test(f.name) || MIDI_RE.test(f.name); })
+    var cand = files.filter(function (f) { return (f.type && f.type.indexOf('audio') === 0) || AUDIO_RE.test(f.name) || MIDI_RE.test(f.name); })
       .map(function (f) {
         var name = f.name.replace(/\.[^.]+$/, ''), m = memo[name + '|' + f.size] || {}, path;
         try { path = window.alawa ? window.alawa.getPathForFile(f) : undefined; } catch (e) {}
@@ -988,13 +1084,24 @@ li.cur .pl-n { color: var(--accent); }
           loopA: m.loopA, loopB: m.loopB, loopOn: m.loopOn
         };
       });
-    if (!added.length) { setStatus('Aucun fichier audio reconnu.', true); return; }
+    if (!cand.length) { setStatus('Aucun fichier audio reconnu.', true); return; }
+    /* durée vérifiée avant l'ajout : plus d'1 heure = refusé, jamais ajouté à la playlist */
+    var added = [], refused = [];
+    for (var k = 0; k < cand.length; k++) {
+      if (!cand[k].midi) {
+        var d = await probeDuration(cand[k]);
+        if (tropLong(d)) { refused.push({ name: cand[k].name, dur: d }); continue; }
+      }
+      added.push(cand[k]);
+    }
+    if (!added.length) { refused.forEach(function (r) { showTooLong(r.name, r.dur); }); return; }
     var first = list.length;
     added.forEach(function (a) { list.push(a); });
     renderList();
     if (cur < 0 && !playing) playIndex(first, false);
     else setStatus(added.length + (added.length > 1 ? ' morceaux ajoutés' : ' morceau ajouté') + ' à la playlist.');
     if (WEB) keepAll(added);
+    refused.forEach(function (r) { showTooLong(r.name, r.dur); });
   }
 
   $('plAdd').addEventListener('click', function () { els.file.click(); });
@@ -2294,6 +2401,8 @@ li.cur .pl-n { color: var(--accent); }
       return f.arrayBuffer();
     }
     var b = await window.alawa.readFile(it.path);
+    // Le pont Electron renvoie déjà une copie à nous : inutile d'en refaire une (gros fichiers).
+    if (b.byteOffset === 0 && b.byteLength === b.buffer.byteLength) return b.buffer;
     return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength);
   }
   function applyLoops(sl) {

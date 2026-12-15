@@ -1,7 +1,7 @@
 {
   "name": "alawa-audio",
   "productName": "Alawa Audio",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Lecteur audio avec transposition, accord fin, ralentissement sans changer la hauteur (Rubber Band), playlist, diapason chromatique et métronome",
   "license": "GPL-2.0-or-later",
   "main": "main.js",
